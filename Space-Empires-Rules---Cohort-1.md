@@ -4,6 +4,7 @@
 * example game state (put in a file)
 * combat state (put in a file)
 * strategy template (put in a file)
+* links to strategies + results of matchups
 
 # Level 2
 
