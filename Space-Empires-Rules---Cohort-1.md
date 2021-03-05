@@ -1,6 +1,9 @@
 # Level 1
 
-(Insert info here)
+* description of the rules for this level
+* example game state (put in a file)
+* combat state (put in a file)
+* strategy template (put in a file)
 
 # Level 2
 
