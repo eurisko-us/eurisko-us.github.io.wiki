@@ -1,9 +1,12 @@
 # Current Rules
 
-## Initial Fleet
+* Initial conditions: 3 scouts, 4 shipyards, 0 CP, 7x7 board, player 1 at (3,0) and player 2 at (3,6)
 
-## Combat Rules
+* Loop: movement 1, movement 2, movement 3, combat, economic
 
+* Things you can buy: scouts, attack / defense / movement tech
+
+* Combat: all rules apply except there is no screening
 
 # Game State
 
