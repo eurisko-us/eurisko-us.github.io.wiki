@@ -7,7 +7,7 @@
 
 # Game State
 
-Here is an example:
+## Full Game State
 
 ```
 game_state = {
@@ -113,10 +113,11 @@ game_state = {
     }
 }
 ```
+## Hidden Game States
 
-# Hidden Game State
+`hidden_game_state` - has all the information except for planet locations, the opponent's CP, and the type / hits_left / technology of the opponent's units. (The opponent's units are still in array form, and you can see their locations, but that's it -- you don't know anything else about them.)
 
-# Hidden Game State for combat (soon to be eliminated)
+`hidden_game_state_for_combat` - like `hidden_game_state`, but reveal the type / hits_left / technology of the opponent's ships that are in the particular combat. [Note: as George mentioned, we can eliminate this parameter by putting all this information in the combat state instead. We should probably do this soon.]
 
 # Combat State
 
