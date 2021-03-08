@@ -1,4 +1,4 @@
-# Current Rules (Level 3)
+# Current Rules
 
 * Initial conditions: 3 scouts, 4 shipyards, 0 CP, 7x7 board, player 1 at (3,0) and player 2 at (3,6)
 
