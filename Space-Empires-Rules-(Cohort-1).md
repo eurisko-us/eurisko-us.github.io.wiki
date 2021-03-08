@@ -126,13 +126,13 @@ Here is an example:
  
 ```
 combat_state = {
-(1,2): [{'player': 2, 'unit': 0},
-        {'player': 1, 'unit': 1},
-        {'player': 2, 'unit': 1},
-        {'player': 2, 'unit': 2}],
-(2,2): [{'player': 1, 'unit': 0},
-        {'player': 1, 'unit': 1},
-        {'player': 2, 'unit': 1},
-        {'player': 2, 'unit': 2}]
+    (1,2): [{'player': 2, 'unit': 0},
+            {'player': 1, 'unit': 1},
+            {'player': 2, 'unit': 1},
+            {'player': 2, 'unit': 2}],
+    (2,2): [{'player': 1, 'unit': 0},
+            {'player': 1, 'unit': 1},
+            {'player': 2, 'unit': 1},
+            {'player': 2, 'unit': 2}]
 }
 ```
