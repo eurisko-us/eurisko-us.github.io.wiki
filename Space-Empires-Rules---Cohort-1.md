@@ -1,5 +1,8 @@
 # Current Rules
 
+## Initial Fleet
+
+## Combat Rules
 
 
 # Game State
@@ -116,3 +119,20 @@ game_state = {
 # Hidden Game State for combat (soon to be eliminated)
 
 # Combat State
+
+`combat_state` is a dictionary in the form `coordinates : combat_order`
+
+Here is an example:
+ 
+```
+combat_state = {
+(1,2): [{'player': 2, 'unit': 0},
+        {'player': 1, 'unit': 1},
+        {'player': 2, 'unit': 1},
+        {'player': 2, 'unit': 2}],
+(2,2): [{'player': 1, 'unit': 0},
+        {'player': 1, 'unit': 1},
+        {'player': 2, 'unit': 1},
+        {'player': 2, 'unit': 2}]
+}
+```
