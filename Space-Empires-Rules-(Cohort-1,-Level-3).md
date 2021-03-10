@@ -8,6 +8,12 @@
 
 * Combat: all rules apply except there is no screening
 
+## "Gotchas"
+
+* During combat, you can't attack a colony until all ships have been destroyed
+
+* (Add more gotchas here if you know of any)
+
 # Game State
 
 ## Full Game State
