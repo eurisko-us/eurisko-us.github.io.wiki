@@ -171,4 +171,7 @@ class StrategyTemplate:
         #        {'type': 'Scout', 'colony_id': 0},
         #        {'type': 'Destroyer', 'colony_id': 5},
         #    ]
+
+    def decide_removal(self, hidden_game_state):
+        # return id of ship to remove
 ```
