@@ -120,8 +120,6 @@ game_state = {
 
 `hidden_game_state` - has all the information except for planet locations, the opponent's CP, and the type / hits_left / technology of the opponent's units. (The opponent's units are still in array form, and you can see their locations, but that's it -- you don't know anything else about them.)
 
-`hidden_game_state_for_combat` - like `hidden_game_state`, but reveal the type / hits_left / technology of the opponent's ships that are in the particular combat. [Note: as George mentioned, we can eliminate this parameter by putting all this information in the combat state instead. We should probably do this soon.]
-
 # Combat State
 
 `combat_state` is a dictionary in the form `coordinates : combat_order`
@@ -130,13 +128,13 @@ Here is an example:
  
 ```
 combat_state = {
-    (1,2): [{'player': 2, 'unit': 0},
-            {'player': 1, 'unit': 1},
-            {'player': 2, 'unit': 1},
-            {'player': 2, 'unit': 2}],
-    (2,2): [{'player': 1, 'unit': 0},
-            {'player': 1, 'unit': 1},
-            {'player': 2, 'unit': 1},
-            {'player': 2, 'unit': 2}]
+    (1,2): [{'player': 2, 'unit': 0, 'type': 'Battlecruiser', 'hits_left': 1, 'technology': {'attack': 1, 'defense': 1, 'movement': 3}},
+            {'player': 1, 'unit': 1, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 2}},
+            {'player': 2, 'unit': 1, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 1, 'defense': 0, 'movement': 3},
+            {'player': 2, 'unit': 2, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 1, 'defense': 1, 'movement': 1}}],
+    (2,2): [{'player': 1, 'unit': 0, 'type': 'Battlecruiser', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 1}},
+            {'player': 1, 'unit': 1, 'type': 'Battlecruiser', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 1, 'movement': 1}},
+            {'player': 2, 'unit': 1, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 2}},
+            {'player': 2, 'unit': 2, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 1, 'movement': 3}}]
 }
 ```
