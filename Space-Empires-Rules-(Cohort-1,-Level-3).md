@@ -20,78 +20,87 @@ game_state = {
     'round': None, # if the phase is movement, then round is 1, 2, or 3
     'player_whose_turn': 1, # number of player whose turn it is (or whose ship is attacking during battle),
     'winner': None,
-    'players': [
-        {'player_number': 1,
-        'cp': 9,
-        'home_coords': (3,0),
-        'units': [
-            {'coords': (5,3),
-            'type': 'Scout',
-            'hits_left': 1,
-            'technology': {
-                'attack': 1,
-                'defense': 0,
-                'movement': 3
-            }},
-            {'coords': (1,2),
-            'type': 'Destroyer',
-            'hits_left': 1,
-            'technology': {
-                'attack': 0,
-                'defense': 0,
-                'movement': 2
-            }},
-            {'coords': (3,0),
-            'type': 'Homeworld',
-            'hits_left': 2,
-            'turn_created': 0
-            },
-            {'coords': (5,3),
-            'type': 'Colony',
-            'hits_left': 1,
-            'turn created': 2
-            }],
-        'technology': {'attack': 1, 'defense': 0, 'movement': 3, 'shipsize': 1}
+    'players': {
+        1: {'cp': 9,
+            'home_coords': (3,0),
+            'units': {
+                1: {'coords': (3,0),
+                    'type': 'Homeworld',
+                    'hits_left': 2,
+                    'turn_created': 0
+                },
+                3: {'coords': (5,3),
+                    'type': 'Scout',
+                    'hits_left': 1,
+                    'turn_created': 0,
+                    'technology': {
+                        'attack': 1,
+                        'defense': 0,
+                        'movement': 3
+                    }
+                },
+                8: {'coords': (5,3),
+                    'type': 'Colony',
+                    'hits_left': 1,
+                    'turn created': 2
+                    }
+                },
+                11: {'coords': (1,2),
+                    'type': 'Destroyer',
+                    'hits_left': 1,
+                    'turn_created': 3,
+                    'technology': {
+                        'attack': 0,
+                        'defense': 0,
+                        'movement': 2
+                    }
+                },
+            'technology': {'attack': 1, 'defense': 0, 'movement': 3, 'shipsize': 1}
         },
-        {'player_num': 2,
-        'cp': 15,
-        'home_coords': (6,3),
-        'units': [
-            {'coords': (1,2),
-            'type': 'Battlecruiser',
-            'hits_left': 1,
-            'technology': {
-                'attack': 0,
-                'defense': 0,
-                'movement': 1
-            }},
-            {'coords': (1,2),
-            'type': 'Scout',
-            'hits_left': 1,
-            'technology': {
-                'attack': 1,
-                'defense': 0,
-                'movement': 1
-            }},
-            {'coords': (5,3),
-            'type': 'Scout',
-            'hits_left': 1,
-            'technology': {
-                'attack': 1,
-                'defense': 0,
-                'movement': 1
-            }},
-            {'coords': (6,3),
-            'type': 'Homeworld',
-            'hits_left': 3,
-            'turn_created': 0
-            },
-            {'coords': (5,3),
-            'type': 'Colony',
-            'hits_left': 3
-            'turn_created': 1
-            }],
-        'technology': {'attack': 1, 'defense': 0, 'movement': 1, 'shipsize': 1}
+        2: {'cp': 15,
+            'home_coords': (6,3),
+            'units': [
+                2: {'coords': (6,3),
+                    'type': 'Homeworld',
+                    'hits_left': 3,
+                    'turn_created': 0
+                },
+                5: {'coords': (1,2),
+                    'type': 'Scout',
+                    'hits_left': 1,
+                    'turn_created': 0,
+                    'technology': {
+                        'attack': 1,
+                        'defense': 0,
+                        'movement': 1
+                    }
+                },
+                7: {'coords': (5,3),
+                    'type': 'Scout',
+                    'hits_left': 1,
+                    'turn_created': 0,
+                    'technology': {
+                        'attack': 1,
+                        'defense': 0,
+                        'movement': 1
+                    }
+                },
+                12: {'coords': (5,3),
+                    'type': 'Colony',
+                    'hits_left': 3
+                    'turn_created': 1
+                },
+                13: {'coords': (1,2),
+                    'type': 'Battlecruiser',
+                    'hits_left': 1,
+                    'turn_created': 3,
+                    'technology': {
+                        'attack': 0,
+                        'defense': 0,
+                        'movement': 1
+                    }
+                },
+            'technology': {'attack': 1, 'defense': 0, 'movement': 1, 'shipsize': 1}
     }],
     'planets': [(3,0), (3,6)],
     'unit_data': {
@@ -128,13 +137,38 @@ Here is an example:
  
 ```
 combat_state = {
-    (1,2): [{'player': 2, 'unit': 0, 'type': 'Battlecruiser', 'hits_left': 1, 'technology': {'attack': 1, 'defense': 1, 'movement': 3}},
-            {'player': 1, 'unit': 1, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 2}},
-            {'player': 2, 'unit': 1, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 1, 'defense': 0, 'movement': 3},
-            {'player': 2, 'unit': 2, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 1, 'defense': 1, 'movement': 1}}],
-    (2,2): [{'player': 1, 'unit': 0, 'type': 'Battlecruiser', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 1}},
-            {'player': 1, 'unit': 1, 'type': 'Battlecruiser', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 1, 'movement': 1}},
-            {'player': 2, 'unit': 1, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 2}},
-            {'player': 2, 'unit': 2, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 1, 'movement': 3}}]
+    (1,2): [{'player': 2, 'unit': 12, 'type': 'Battlecruiser', 'hits_left': 1, 'technology': {'attack': 1, 'defense': 1, 'movement': 3}},
+            {'player': 1, 'unit': 3, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 2}},
+            {'player': 2, 'unit': 4, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 1, 'defense': 0, 'movement': 3},
+            {'player': 2, 'unit': 0, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 1, 'defense': 1, 'movement': 1}}],
+    (2,2): [{'player': 1, 'unit': 7, 'type': 'Battlecruiser', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 1, 'movement': 1}},
+            {'player': 1, 'unit': 8, 'type': 'Battlecruiser', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 1}},
+            {'player': 2, 'unit': 10, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 2}},
+            {'player': 2, 'unit': 6, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 1, 'movement': 3}}]
 }
+```
+
+# Strategy Template
+
+```
+class StrategyTemplate:
+
+    def __init__(self, player_number):
+        self.player_number = player_number
+
+    def decide_ship_movement(self, unit_id, hidden_game_state):
+        # return a translation: either (0,0), (1,0), (-1,0), (0,1), or (0,-1)
+
+    def decide_which_unit_to_attack(self, combat_state, coords, attacker_id):
+        # return id of unit to attack
+
+    def decide_purchases(self, game_state):
+        # example:
+        # return {
+        #    'technology': ['shipsize', 'defense'],
+        #    'units': [
+        #        {'type': 'Scout', 'colony_id': 0}, # colony_id is unit_id of the colony you want to build the ships at
+        #        {'type': 'Scout', 'colony_id': 0},
+        #        {'type': 'Destroyer', 'colony_id': 5},
+        #    ]
 ```
