@@ -131,8 +131,8 @@ class StrategyTemplate:
     def decide_ship_movement(self, unit_id, hidden_game_state):
         # return a translation: either (0,0), (1,0), (-1,0), (0,1), or (0,-1)
 
-    def decide_which_unit_to_attack(self, combat_state, coords, attacker_id):
-        # return id of unit to attack
+    def decide_which_unit_to_attack(self, combat_state, coords, attacker_type_id):
+        # return (type, id) of unit to attack
 
     def decide_purchases(self, game_state):
         # example:
@@ -145,5 +145,5 @@ class StrategyTemplate:
         #    ]
 
     def decide_removal(self, hidden_game_state):
-        # return id of ship to remove
+        # return (type, id) of ship to remove
 ```
