@@ -139,10 +139,11 @@ class StrategyTemplate:
         # return {
         #    'technology': ['shipsize', 'defense'],
         #    'units': [
-        #        {'type': 'Scout', 'colony_id': 0}, # colony_id is unit_id of the colony you want to build the ships at
-        #        {'type': 'Scout', 'colony_id': 0},
-        #        {'type': 'Destroyer', 'colony_id': 5},
+        #        {'type': 'Scout', 'coords': (3,1)},
+        #        {'type': 'Scout', 'coords': (3,1)},
+        #        {'type': 'Destroyer', 'coords': (5,7)},
         #    ]
+        # note that 'coords' must coincide with the coords of an existing colony
 
     def decide_removal(self, hidden_game_state):
         # return (type, id) of ship to remove
