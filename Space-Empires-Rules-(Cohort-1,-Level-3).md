@@ -30,7 +30,7 @@ game_state = {
         1: {'cp': 9,
             'homeworld': {'coords': (3,0), 'type': 'Homeworld', 'hits_left': 2, 'turn_created': 0},
             'units': [
-                {'coords': (5,3), 'type': 'Scout', 'id': 1, 'hits_left': 1, 'turn_created': 0,
+                {'coords': (5,3), 'type': 'Scout', 'num': 1, 'hits_left': 1, 'turn_created': 0,
                     'technology': {
                         'attack': 1,
                         'defense': 0,
@@ -38,7 +38,7 @@ game_state = {
                     }
                 },
                 {'coords': (5,3), 'type': 'Colony', 'hits_left': 1, 'turn created': 2}
-                {'coords': (1,2), 'type': 'Destroyer', 'id': 1, 'hits_left': 1, 'turn_created': 3,
+                {'coords': (1,2), 'type': 'Destroyer', 'num': 1, 'hits_left': 1, 'turn_created': 3,
                     'technology': {
                         'attack': 0,
                         'defense': 0,
@@ -50,14 +50,14 @@ game_state = {
         2: {'cp': 15,
             'homeworld': {'coords': (6,3), 'type': 'Homeworld', 'hits_left': 3, 'turn_created': 0},
             'units': [
-                {'coords': (1,2), 'type': 'Scout', 'id': 1, 'hits_left': 1, 'turn_created': 0,
+                {'coords': (1,2), 'type': 'Scout', 'num': 1, 'hits_left': 1, 'turn_created': 0,
                     'technology': {
                         'attack': 1,
                         'defense': 0,
                         'movement': 1
                     }
                 },
-                {'coords': (5,3), 'type': 'Scout', 'id': 2, 'hits_left': 1, 'turn_created': 0,
+                {'coords': (5,3), 'type': 'Scout', 'num': 2, 'hits_left': 1, 'turn_created': 0,
                     'technology': {
                         'attack': 1,
                         'defense': 0,
@@ -65,7 +65,7 @@ game_state = {
                     }
                 },
                 {'coords': (5,3), 'type': 'Colony', 'hits_left': 3,'turn_created': 1},
-                {'coords': (1,2), 'type': 'Battlecruiser', 'id': 1, 'hits_left': 1, 'turn_created': 3,
+                {'coords': (1,2), 'type': 'Battlecruiser', 'num': 1, 'hits_left': 1, 'turn_created': 3,
                     'technology': {
                         'attack': 0,
                         'defense': 0,
@@ -109,14 +109,14 @@ Here is an example:
  
 ```
 combat_state = {
-    (1,2): [{'player': 2, 'type': 'Battlecruiser', 'id': 1, 'hits_left': 1, 'technology': {'attack': 1, 'defense': 1, 'movement': 3}},
-            {'player': 1, 'type': 'Scout', 'id': 1, 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 2}},
-            {'player': 2, 'type': 'Scout', 'id': 2, 'hits_left': 1, 'technology': {'attack': 1, 'defense': 0, 'movement': 1},
-            {'player': 2, 'type': 'Scout', 'id': 3, 'hits_left': 1, 'technology': {'attack': 1, 'defense': 1, 'movement': 1}}],
-    (2,2): [{'player': 1, 'type': 'Battlecruiser', 'id': 2, 'hits_left': 1, 'technology': {'attack': 0, 'defense': 1, 'movement': 1}},
-            {'player': 1, 'type': 'Battlecruiser', 'id': 1, 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 1}},
-            {'player': 2, 'type': 'Scout', 'id': 1, 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 2}},
-            {'player': 2, 'type': 'Scout', 'id': 4, 'hits_left': 1, 'technology': {'attack': 0, 'defense': 1, 'movement': 3}}]
+    (1,2): [{'player': 2, 'type': 'Battlecruiser', 'num': 1, 'hits_left': 1, 'technology': {'attack': 1, 'defense': 1, 'movement': 3}},
+            {'player': 1, 'type': 'Scout', 'num': 1, 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 2}},
+            {'player': 2, 'type': 'Scout', 'num': 2, 'hits_left': 1, 'technology': {'attack': 1, 'defense': 0, 'movement': 1},
+            {'player': 2, 'type': 'Scout', 'num': 3, 'hits_left': 1, 'technology': {'attack': 1, 'defense': 1, 'movement': 1}}],
+    (2,2): [{'player': 1, 'type': 'Battlecruiser', 'num': 2, 'hits_left': 1, 'technology': {'attack': 0, 'defense': 1, 'movement': 1}},
+            {'player': 1, 'type': 'Battlecruiser', 'num': 1, 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 1}},
+            {'player': 2, 'type': 'Scout', 'num': 1, 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 2}},
+            {'player': 2, 'type': 'Scout', 'num': 4, 'hits_left': 1, 'technology': {'attack': 0, 'defense': 1, 'movement': 3}}]
 }
 ```
 
@@ -128,11 +128,12 @@ class StrategyTemplate:
     def __init__(self, player_number):
         self.player_number = player_number
 
-    def decide_ship_movement(self, unit_id, hidden_game_state):
+    def decide_ship_movement(self, unit_type, unit_num, hidden_game_state):
         # return a translation: either (0,0), (1,0), (-1,0), (0,1), or (0,-1)
 
-    def decide_which_unit_to_attack(self, combat_state, coords, attacker_type_id):
-        # return (type, id) of unit to attack
+    def decide_which_unit_to_attack(self, combat_state, coords, attacker_type, attacker_num):
+
+        # return (type, num) of unit to attack
 
     def decide_purchases(self, game_state):
         # example:
