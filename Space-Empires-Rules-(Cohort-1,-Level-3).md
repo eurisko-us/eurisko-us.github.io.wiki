@@ -28,33 +28,17 @@ game_state = {
     'winner': None,
     'players': {
         1: {'cp': 9,
-            'home_coords': (3,0),
-            'units': {
-                1: {'coords': (3,0),
-                    'type': 'Homeworld',
-                    'hits_left': 2,
-                    'turn_created': 0
-                },
-                3: {'coords': (5,3),
-                    'type': 'Scout',
-                    'hits_left': 1,
-                    'turn_created': 0,
+            'homeworld': {'coords': (3,0), 'type': 'Homeworld', 'hits_left': 2, 'turn_created': 0},
+            'units': [
+                {'coords': (5,3), 'type': 'Scout', 'id': 1, 'hits_left': 1, 'turn_created': 0,
                     'technology': {
                         'attack': 1,
                         'defense': 0,
                         'movement': 3
                     }
                 },
-                8: {'coords': (5,3),
-                    'type': 'Colony',
-                    'hits_left': 1,
-                    'turn created': 2
-                    }
-                },
-                11: {'coords': (1,2),
-                    'type': 'Destroyer',
-                    'hits_left': 1,
-                    'turn_created': 3,
+                {'coords': (5,3), 'type': 'Colony', 'hits_left': 1, 'turn created': 2}
+                {'coords': (1,2), 'type': 'Destroyer', 'id': 1, 'hits_left': 1, 'turn_created': 3,
                     'technology': {
                         'attack': 0,
                         'defense': 0,
@@ -64,42 +48,24 @@ game_state = {
             'technology': {'attack': 1, 'defense': 0, 'movement': 3, 'shipsize': 1}
         },
         2: {'cp': 15,
-            'home_coords': (6,3),
+            'homeworld': {'coords': (6,3), 'type': 'Homeworld', 'hits_left': 3, 'turn_created': 0},
             'units': [
-                2: {'coords': (6,3),
-                    'type': 'Homeworld',
-                    'hits_left': 3,
-                    'turn_created': 0
-                },
-                5: {'coords': (1,2),
-                    'type': 'Scout',
-                    'hits_left': 1,
-                    'turn_created': 0,
+                {'coords': (1,2), 'type': 'Scout', 'id': 1, 'hits_left': 1, 'turn_created': 0,
                     'technology': {
                         'attack': 1,
                         'defense': 0,
                         'movement': 1
                     }
                 },
-                7: {'coords': (5,3),
-                    'type': 'Scout',
-                    'hits_left': 1,
-                    'turn_created': 0,
+                {'coords': (5,3), 'type': 'Scout', 'id': 2, 'hits_left': 1, 'turn_created': 0,
                     'technology': {
                         'attack': 1,
                         'defense': 0,
                         'movement': 1
                     }
                 },
-                12: {'coords': (5,3),
-                    'type': 'Colony',
-                    'hits_left': 3
-                    'turn_created': 1
-                },
-                13: {'coords': (1,2),
-                    'type': 'Battlecruiser',
-                    'hits_left': 1,
-                    'turn_created': 3,
+                {'coords': (5,3), 'type': 'Colony', 'hits_left': 3,'turn_created': 1},
+                {'coords': (1,2), 'type': 'Battlecruiser', 'id': 1, 'hits_left': 1, 'turn_created': 3,
                     'technology': {
                         'attack': 0,
                         'defense': 0,
@@ -107,7 +73,7 @@ game_state = {
                     }
                 },
             'technology': {'attack': 1, 'defense': 0, 'movement': 1, 'shipsize': 1}
-    }],
+    },
     'planets': [(3,0), (3,6)],
     'unit_data': {
         'Battleship': {'cp_cost': 20, 'hullsize': 3, 'shipsize_needed': 5, 'tactics': 5, 'attack': 5, 'defense': 2, 'maintenance': 3},
@@ -143,14 +109,14 @@ Here is an example:
  
 ```
 combat_state = {
-    (1,2): [{'player': 2, 'unit': 12, 'type': 'Battlecruiser', 'hits_left': 1, 'technology': {'attack': 1, 'defense': 1, 'movement': 3}},
-            {'player': 1, 'unit': 3, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 2}},
-            {'player': 2, 'unit': 4, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 1, 'defense': 0, 'movement': 3},
-            {'player': 2, 'unit': 0, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 1, 'defense': 1, 'movement': 1}}],
-    (2,2): [{'player': 1, 'unit': 7, 'type': 'Battlecruiser', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 1, 'movement': 1}},
-            {'player': 1, 'unit': 8, 'type': 'Battlecruiser', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 1}},
-            {'player': 2, 'unit': 10, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 2}},
-            {'player': 2, 'unit': 6, 'type': 'Scout', 'hits_left': 1, 'technology': {'attack': 0, 'defense': 1, 'movement': 3}}]
+    (1,2): [{'player': 2, 'type': 'Battlecruiser', 'id': 1, 'hits_left': 1, 'technology': {'attack': 1, 'defense': 1, 'movement': 3}},
+            {'player': 1, 'type': 'Scout', 'id': 1, 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 2}},
+            {'player': 2, 'type': 'Scout', 'id': 2, 'hits_left': 1, 'technology': {'attack': 1, 'defense': 0, 'movement': 1},
+            {'player': 2, 'type': 'Scout', 'id': 3, 'hits_left': 1, 'technology': {'attack': 1, 'defense': 1, 'movement': 1}}],
+    (2,2): [{'player': 1, 'type': 'Battlecruiser', 'id': 2, 'hits_left': 1, 'technology': {'attack': 0, 'defense': 1, 'movement': 1}},
+            {'player': 1, 'type': 'Battlecruiser', 'id': 1, 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 1}},
+            {'player': 2, 'type': 'Scout', 'id': 1, 'hits_left': 1, 'technology': {'attack': 0, 'defense': 0, 'movement': 2}},
+            {'player': 2, 'type': 'Scout', 'id': 4, 'hits_left': 1, 'technology': {'attack': 0, 'defense': 1, 'movement': 3}}]
 }
 ```
 
