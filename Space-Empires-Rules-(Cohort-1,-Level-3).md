@@ -6,7 +6,7 @@
 
 * Things you can buy: scouts, attack / defense / movement tech
 
-* Combat: all rules apply except there is no screening
+* Combat: all rules apply except there is no screening (and there is no tactics)
 
 ## "Gotchas"
 
