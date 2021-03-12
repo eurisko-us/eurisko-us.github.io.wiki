@@ -48,7 +48,7 @@ game_state = {
             'technology': {'attack': 1, 'defense': 0, 'movement': 3, 'shipsize': 1}
         },
         2: {'cp': 15,
-            'homeworld': {'coords': (6,3), 'type': 'Homeworld', 'hits_left': 3, 'turn_created': 0},
+            'homeworld': {'coords': (3,6), 'type': 'Homeworld', 'hits_left': 3, 'turn_created': 0},
             'units': [
                 {'coords': (1,2), 'type': 'Scout', 'num': 1, 'hits_left': 1, 'turn_created': 0,
                     'technology': {
