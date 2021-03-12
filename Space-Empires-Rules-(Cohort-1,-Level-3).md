@@ -147,5 +147,5 @@ class StrategyTemplate:
         # note that 'coords' must coincide with the coords of an existing colony
 
     def decide_removal(self, hidden_game_state):
-        # return (type, id) of ship to remove
+        # return (type, num) of ship to remove
 ```
