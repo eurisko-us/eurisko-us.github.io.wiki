@@ -24,7 +24,7 @@ game_state = {
     'board_size': [7, 7]
     'phase': 'Combat', # Can be 'Movement', 'Economic', or 'Combat'
     'round': None, # if the phase is movement, then round is 1, 2, or 3
-    'player_whose_turn': 1, # number of player whose turn it is (or whose ship is attacking during battle),
+    'current_player': 1, # number of player whose turn it is (or whose ship is attacking during battle),
     'winner': None,
     'players': {
         1: {'cp': 9,
