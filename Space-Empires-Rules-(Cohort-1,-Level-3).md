@@ -131,7 +131,7 @@ class StrategyTemplate:
     def decide_ship_movement(self, unit_type, unit_num, hidden_game_state):
         # return a translation: either (0,0), (1,0), (-1,0), (0,1), or (0,-1)
 
-    def decide_which_unit_to_attack(self, combat_state, coords, attacker_type, attacker_num):
+    def decide_which_unit_to_attack(self, combat_state, game_state, coords, attacker_type, attacker_num):
 
         # return (type, num) of unit to attack
 
