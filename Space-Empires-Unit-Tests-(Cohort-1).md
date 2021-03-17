@@ -4,7 +4,7 @@
 
 ### Initial Game State
 
-
+```
 game_state = {
     'turn': 4,
     'board_size': [7, 7]
@@ -82,3 +82,4 @@ game_state = {
         'shipyard': [0, 20, 30]
     }
 }
+```
